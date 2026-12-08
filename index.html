@@ -731,5 +731,53 @@
   }, 9000);
 })();
 </script>
+  <style>
+.photo-box{
+  position:fixed;
+  right:30px;
+  bottom:30px;
+  width:220px;
+  height:280px;
+  border-radius:12px;
+  box-shadow:0 0 18px rgba(255,255,255,0.4);
+  overflow:hidden;
+  z-index:99;
+}
+.photo-box img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:opacity 0.8s;
+  position:absolute;
+}
+</style>
+<div class="photo-box">
+  <img id="sliderImg" src="070c161165a79457c8fb8bf8d7a76cf1.jpg">
+</div>
+<script>
+const imgList = [
+"070c161165a79457c8fb8bf8d7a76cf1.jpg",
+"2489661ed1086a6c742511e6a4e5cf6d.jpg",
+"2b90013a833600e4fa2077f4f1175eb7.jpg",
+"330333f15755eb9c02df90fbb0a0af4.jpg",
+"3f27840a693b6f089986012da066889.jpg",
+"42dea1d23fd0580e5cc820572d72cb3.jpg",
+"47df518945ee70037407a7eaf6bdd8b7.jpg",
+"60b165e09bf6a77f1a4d4c486a613ac1.jpg",
+"643e603086d09263f9d5741291cf872f.jpg",
+"b94fe3eb1502967fe9121970d0ec862.jpg",
+"e0d3967f50caf72eb4478022f5c522a2.jpg",
+"f165a1771891ea2c2b68919cba95be60.jpg",
+"fb0f97860d34193bf06937b27570066.jpg"
+];
+let cur = 0;
+function nextPic(){
+  cur++;
+  if(cur >= imgList.length) cur = 0;
+  document.getElementById('sliderImg').src = imgList[cur];
+}
+setInterval(nextPic, 3000);
+</script>
+
 </body>
 </html>
